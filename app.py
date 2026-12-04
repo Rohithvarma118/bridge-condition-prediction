@@ -13,7 +13,7 @@ st.set_page_config(
 
 # Load trained ML pipeline
 MODEL_PATH = (
-    Path(__file__).resolve().parents
+    Path(__file__).resolve().parent
     / "models"
     / "bridge_condition_final_model.pkl"
 )
