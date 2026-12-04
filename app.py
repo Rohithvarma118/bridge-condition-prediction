@@ -18,6 +18,17 @@ MODEL_PATH = (
     / "bridge_condition_final_model.pkl"
 )
 
+def add_bridge_features(X):
+    X = X.copy()
+    cols = {c.lower(): c for c in X.columns}
+    age = cols["age_of_bridge"]
+    traffic = cols["traffic_volume"]
+
+    X["age_traffic_interaction"] = X[age] * X[traffic]
+    X["traffic_per_age"] = X[traffic] / (X[age] + 1)
+
+    return X
+
 @st.cache_resource
 def load_model():
     return joblib.load(MODEL_PATH)
